@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Gerenciador de Tarefas</title>
+</head>
+<body>
+    <header>
+        <h1>Gerenciador de Tarefas</h1>
+    
+    <nav>
+        <button onclick="showSection('gerenciar')"> Gerenciar Tarefas </button>
+        <button onclick="showSection('cadastro-usuário')"> Cadastro de Usuários </button>
+        <button onclick="showSection('cadastro-tarefa')"> Cadastro de tarefas</button>
+    </nav>
+    </header>
+    <main>
+        <section id="gerenciar">
+            <h2>Tarefas</h2>
+            <div class="kanban">
+                <div class="coluna" id="col-a-fazer"><h3>A Fazer</h3><div class="cards"></div></div>
+                 <div class="coluna" id="col-fazendo"><h3>Fazendo</h3><div class="cards"></div></div>
+                  <div class="coluna" id="col-pronto"><h3>Pronto</h3><div class="cards"></div></div>
+            </div>
+        </section>
+        <section id="cadastro-usuário" style="display:none;">
+            <h2>Cadastro de Usuário</h2>
+            <form id="form-usuario">
+                <label>Nome: </label>
+                <input type="text" id="user-nome" required>
+                <label>Email: </label>
+                <input type="email" id="user-email" required title="Insira um e-mail válido">
+                <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+        </section>
+        <section id="cadastro-tarefa" style="display: none;">
+            <h2 id="tarefa-titulo">Cadastro de Tarefas</h2>
+            <form id="form-tarefa">
+                <input type="hidden" id="form-tarefa">
+                <label>Descrição</label>
+                <textarea id="task-desc" required></textarea>
+                    <label>Setor:</label>
+                    <input id="task-setor" type="text">
+                    <label>Usuário</label>
+                    <select id="task-usuario" required></select>
+                    <label>Prioridade: </label>
+                    <select id="task-prioridade" required>
+                        <option value="baixa">Baixa</option>
+                         <option value="media">Média</option>
+                          <option value="alta">Alta</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Cadastrar</button>
+            </form>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
